@@ -1,0 +1,108 @@
+/* Cores inspiradas nas amostras do manual de marca em Fontes/logotipo.pdf. */
+:root {
+  color-scheme: light;
+  --wine: #542923;
+  --brick: #a74337;
+  --rose: #f1b0a1;
+  --peach: #f7d7c7;
+  --gold: #e3b45e;
+  --ink: #362522;
+  --paper: #fffaf5;
+  --white: #fffefa;
+  --muted: #78645e;
+  --shadow: 0 18px 48px rgb(54 37 34 / 12%);
+}
+
+* { box-sizing: border-box; }
+
+html { min-width: 320px; scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: linear-gradient(90deg, rgb(255 250 245 / 94%), rgb(255 250 245 / 73%)), url("assets/fundo.jpeg");
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: "Tamil MN", Georgia, serif;
+  line-height: 1.6;
+}
+
+.site-header {
+  width: min(1160px, calc(100% - 48px));
+  min-height: 112px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border-bottom: 1px solid rgb(84 41 35 / 18%);
+}
+
+.site-banner { width: 100%; height: clamp(130px, 25vw, 245px); overflow: hidden; background: var(--wine); }
+.site-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+.brand { display: inline-flex; align-items: center; gap: 15px; color: var(--wine); text-decoration: none; font-family: "Segoe Script", "Brush Script MT", cursive; font-size: 1.5rem; font-weight: 700; letter-spacing: .02em; }
+.brand img { width: 72px; height: 72px; object-fit: cover; border: 3px solid var(--white); border-radius: 50%; box-shadow: 0 2px 12px rgb(54 37 34 / 18%); }
+
+nav { display: flex; align-items: center; gap: clamp(8px, 2vw, 30px); }
+nav a { padding: 10px 12px; color: var(--wine); text-decoration: none; font-size: .94rem; font-weight: 650; border-radius: 999px; transition: background-color .2s ease, color .2s ease; }
+nav a:hover, nav a:focus-visible { background: var(--peach); outline: none; }
+nav a.active { color: var(--white); background: var(--brick); }
+
+.page-wrap { width: min(1040px, calc(100% - 48px)); margin: 0 auto; padding: 70px 0 88px; }
+.intro { max-width: 710px; margin: 0 0 38px; }
+.eyebrow { margin: 0 0 8px; color: var(--brick); font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 14px; color: var(--wine); font-family: "Segoe Script", "Brush Script MT", cursive; font-size: clamp(2.7rem, 7vw, 5rem); font-weight: 500; line-height: 1.12; }
+.lead { max-width: 620px; margin-bottom: 0; color: #5c4540; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+.content-card, .project-card { overflow: hidden; border: 1px solid rgb(84 41 35 / 12%); border-radius: 22px; background: rgb(255 254 250 / 94%); box-shadow: var(--shadow); }
+.document-card { padding: clamp(20px, 4vw, 38px); }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 10px; }
+.section-heading h2, .project-copy h2 { margin: 0; color: var(--wine); font-family: "Tamil MN", Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; }
+.muted { color: var(--muted); }
+.button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; color: var(--white); 
+  background: var(--wine); border-radius: 999px; font-size: .9rem; font-weight: 700; text-decoration: none; transition: transform .2s ease, background-color .2s ease; }
+.button:hover, .button:focus-visible { background: var(--brick); transform: translateY(-2px); outline: 3px solid var(--rose); outline-offset: 2px; }
+.info-grid, .post-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.info-card { padding: clamp(22px, 3vw, 32px); border: 1px solid rgb(84 41 35 / 12%); border-radius: 20px; background: rgb(255 254 250 / 94%); box-shadow: var(--shadow); }
+.info-card h2 { margin: 0 0 12px; color: var(--wine); font-family: "Tamil MN", Georgia, serif; font-size: clamp(1.45rem, 2.8vw, 1.9rem); font-weight: 500; line-height: 1.25; }
+.info-card p:last-child { margin-bottom: 0; color: #5c4540; }
+.skills-list { margin: 0; padding-left: 1.15rem; color: #5c4540; }
+.skills-list li + li { margin-top: 5px; }
+.contact-card a { color: var(--brick); font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.info-card-wide { grid-column: 1 / -1; background: linear-gradient(130deg, rgb(247 215 199 / 90%), rgb(255 254 250 / 96%) 72%); }
+.post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.source-note { margin: 22px 2px 0; color: var(--muted); font-size: .9rem; }
+.source-note a { color: var(--brick); font-weight: 700; text-underline-offset: 3px; }
+
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.project-card video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #2d201d; }
+.project-copy { padding: 22px 24px 24px; }
+.project-copy .eyebrow { margin-bottom: 5px; }
+.project-copy p:last-child { margin: 8px 0 0; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+
+footer { padding: 22px 24px 30px; color: var(--muted); text-align: center; font-size: .88rem; }
+footer span { padding: 0 6px; color: var(--gold); }
+
+@media (max-width: 640px) {
+  .site-banner { height: 138px; }
+  .site-header { width: min(100% - 32px, 520px); min-height: auto; padding: 14px 0 12px; flex-direction: column; gap: 12px; }
+  .brand { gap: 12px; font-size: 1.3rem; }
+  .brand img { width: 64px; height: 64px; }
+  nav { width: 100%; justify-content: space-between; gap: 3px; }
+  nav a { padding: 9px 10px; font-size: .86rem; }
+  .page-wrap { width: min(100% - 32px, 520px); padding: 48px 0 64px; }
+  .section-heading { align-items: flex-start; }
+  .info-grid, .post-grid { grid-template-columns: 1fr; gap: 16px; }
+  .info-card-wide { grid-column: auto; }
+  .project-grid { grid-template-columns: 1fr; gap: 18px; }
+  .project-copy { padding: 18px 20px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
